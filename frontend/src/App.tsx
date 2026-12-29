@@ -4,6 +4,7 @@ import { AboutPage } from './pages/AboutPage';
 import { IndividualProjectPage } from './pages/IndividualProjectPage';
 import { NavBar } from './components/Navbar';
 import { MainPage } from './pages/MainPage';
+import { ImagePage } from './pages/ImagePage';
 
 function App() {
 
@@ -14,9 +15,14 @@ function App() {
         <Route path="/" element={<MainPage/>}/>
 
         <Route element={<NavBar/>}>
+
           <Route path="/projects" element={<ProjectsPage/>}/>
             <Route path="/projects/:projectname" element={<IndividualProjectPage/>}/>
+
           <Route path="/about" element={<AboutPage/>}/>
+          
+          <Route path="/image" element={<ImagePage/>}/>
+
         </Route>
       </Routes>
     </BrowserRouter>
