@@ -31,14 +31,16 @@ export function AboutPage() {
           </a>
         ))}
       </div>
-
-      <a href="/resume.pdf" target="_blank" rel="noreferrer" className="mt-8 block">
+      
+      <h1 className="mt-8 text-3xl font-bold">Resume Preview</h1>
+      <a href={aboutme_info.resume} target="_blank" rel="noreferrer" className="mt-4 block">
+        <span className="mt-2 block underline">Open full resume (PDF)</span>
         <img
           src="/resumePreview.svg"
           alt="Preview of Brian's resume"
-          className="mx-auto w-full max-w-2xl rounded-lg border border-gray-600 bg-white"
+          className="mt-4 mx-auto w-full max-w-2xl rounded-lg border border-gray-600 bg-white"
         />
-        <span className="mt-2 block underline">Open full resume (PDF)</span>
+        
       </a>
     </main>
   );
