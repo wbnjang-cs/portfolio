@@ -12,7 +12,7 @@ export function IndividualProjectPage() {
   if (!project) return <h1 className="p-6 text-center">Project not found</h1>;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
+    <main className="max-w-3xl mx-auto px-4 py-8">
       <Link to="/projects" className="text-sm text-gray-700 hover:underline">← Return To All projects</Link>
 
       <div className="mt-4 border-b-2 pb-4">
@@ -39,6 +39,6 @@ export function IndividualProjectPage() {
         className="mt-8 inline-block rounded-lg bg-gray-900 px-4 py-2 text-white hover:bg-gray-700">
         View on GitHub
       </a>
-    </div>
+    </main>
   );
 }
