@@ -1,24 +1,38 @@
 import express from "express";
+import dotenv from "dotenv";
+import crypto from "node:crypto";
 
-//make express app
+dotenv.config();
 const app = express();
+const PORT = 3000;
+app.listen(PORT, (error) => {
+  if (error) {
+    console.error('Failed to start server:', error);
+    return;
+  }
+  console.log(`Server running on http://localhost:${PORT}`);
+});
+//==========================================================================================================
+const pictureAPIKey = process.env.PIXABAY_API_KEY
 
-//make port
-const port = process.env.Port || 3000;
+const pictureSearchTerm = encodeURIComponent("dog+smiling");
 
-//start server
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
-});
-//====================================================================
+const pictureURL = `https://pixabay.com/api/?key=${pictureAPIKey}&q=${pictureSearchTerm}&image_type=photo`;
 
-app.get("/sync-error", (req, res) => {
-  throw new Error("Synchronous error occurred!");
-});
-// Custom error handler
-app.use((err, req, res, next) => {
-  res.status(500).json({ message: err.message });
-});
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
-});
+async function getImage() {
+  try {
+    const pictureResponce = await fetch(pictureURL);
+    
+    const pictureJson = await pictureResponce.json();
+    return pictureJson;
+  }
+  catch (error){
+    console.log("fetch error", error)
+  }
+}
+
+app.get("/image/generate", async (req, res) => {
+  const data = await getImage();
+  const hitIndex = crypto.randomInt(0, data.hits.length + 1)
+  res.send(data.hits[hitIndex].webformatURL);
+})
