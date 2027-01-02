@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import crypto from "node:crypto";
+import cors from "cors";
 
 dotenv.config();
 const app = express();
@@ -12,6 +13,8 @@ app.listen(PORT, (error) => {
   }
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+app.use(cors());
 //==========================================================================================================
 const pictureAPIKey = process.env.PIXABAY_API_KEY
 
@@ -24,7 +27,11 @@ async function getImage() {
     const pictureResponce = await fetch(pictureURL);
     
     const pictureJson = await pictureResponce.json();
-    return pictureJson;
+    const hitIndex = crypto.randomInt(0, pictureJson.hits.length);
+
+    const pictureLink = pictureJson.hits[hitIndex].webformatURL;
+    console.log(pictureLink);
+    return pictureLink;
   }
   catch (error){
     console.log("fetch error", error)
@@ -32,7 +39,6 @@ async function getImage() {
 }
 
 app.get("/image/generate", async (req, res) => {
-  const data = await getImage();
-  const hitIndex = crypto.randomInt(0, data.hits.length + 1)
-  res.send(data.hits[hitIndex].webformatURL);
+  const link = await getImage();
+  res.status(200).json({"link": link})
 })
